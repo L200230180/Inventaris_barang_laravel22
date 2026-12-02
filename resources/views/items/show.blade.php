@@ -31,14 +31,15 @@
                     <tr><th>Kategori</th><td>{{ $item->category?->name ?? '-' }}</td></tr>
                     <tr><th>Lokasi</th><td>{{ $item->location?->name ?? '-' }}</td></tr>
                     @php
-                        $statusBadgeClass = match ($item->status) {
+                        $statusBadgeClass = match ($item->display_status) {
                             'Tersedia' => 'bg-success',
                             'Dipinjam' => 'bg-warning text-dark',
                             'Hilang' => 'bg-danger',
+                            'Tidak Tersedia' => 'bg-danger',
                             default => 'bg-secondary',
                         };
                     @endphp
-                    <tr><th>Status</th><td><span class="badge {{ $statusBadgeClass }}">{{ $item->status }}</span></td></tr>
+                    <tr><th>Status</th><td><span class="badge {{ $statusBadgeClass }}">{{ $item->display_status }}</span></td></tr>
                     <tr><th>Kondisi</th><td>{{ $item->condition }}</td></tr>
                     <tr><th>Jumlah</th><td>{{ $item->quantity }} {{ $item->unit }}</td></tr>
                     <tr><th>Tanggal Pembelian</th><td>{{ $item->purchase_date ? $item->purchase_date->format('d/m/Y') : '-' }}</td></tr>

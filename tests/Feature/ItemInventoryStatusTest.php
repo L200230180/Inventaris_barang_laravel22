@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Item;
+use App\Models\Location;
 use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -80,5 +81,38 @@ class ItemInventoryStatusTest extends TestCase
 
         $this->assertSame('Rusak', $item->fresh()->condition);
         $this->assertSame('Tersedia', $item->fresh()->status);
+        $this->assertSame('Tidak Tersedia', $item->fresh()->display_status);
+    }
+
+    public function test_status_filter_includes_damaged_and_warehouse_items_as_unavailable(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $warehouse = Location::ensureActive('Gudang');
+        $storage = Location::ensureActive('Ruang Penyimpanan');
+
+        Item::create([
+            'code' => 'FILTER-DAMAGED',
+            'name' => 'Pulpen Rusak',
+            'quantity' => 1,
+            'condition' => 'Rusak',
+            'status' => 'Tersedia',
+            'location_id' => $warehouse->id,
+        ]);
+        Item::create([
+            'code' => 'FILTER-AVAILABLE',
+            'name' => 'Pulpen Baik',
+            'quantity' => 1,
+            'condition' => 'Baik',
+            'status' => 'Tersedia',
+            'location_id' => $storage->id,
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('items.index', ['status' => 'Tidak Tersedia']))
+            ->assertOk()
+            ->assertViewHas('items', function ($items) {
+                return $items->pluck('name')->contains('Pulpen Rusak')
+                    && !$items->pluck('name')->contains('Pulpen Baik');
+            });
     }
 }

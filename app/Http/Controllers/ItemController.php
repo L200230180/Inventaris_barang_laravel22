@@ -38,7 +38,16 @@ class ItemController extends Controller
         }
 
         if ($request->filled('status')) {
-            $query->where('status', $request->status);
+            if ($request->status === 'Tidak Tersedia') {
+                $query->where('status', 'Tersedia')
+                    ->where(function ($q) {
+                        $q->where('condition', 'Rusak')
+                            ->orWhereHas('location', fn ($locationQuery) => $locationQuery
+                                ->where('name', 'Gudang'));
+                    });
+            } else {
+                $query->where('status', $request->status);
+            }
         }
 
         if ($request->filled('location_id')) {

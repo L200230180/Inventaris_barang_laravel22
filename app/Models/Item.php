@@ -31,6 +31,23 @@ class Item extends Model
         'is_active' => 'boolean',
     ];
 
+    public function getDisplayStatusAttribute(): string
+    {
+        if ($this->status === 'Hilang') {
+            return 'Hilang';
+        }
+
+        if ($this->status === 'Dipinjam') {
+            return 'Dipinjam';
+        }
+
+        if ($this->condition === 'Rusak' || $this->location?->name === 'Gudang') {
+            return 'Tidak Tersedia';
+        }
+
+        return 'Tersedia';
+    }
+
     protected static function booted(): void
     {
         static::saving(function (Item $item) {

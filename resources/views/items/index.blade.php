@@ -53,6 +53,7 @@
                 <select name="status" class="form-select" data-searchable-select data-search-placeholder="" aria-label="Filter status">
                     <option value="">Semua Status</option>
                     <option value="Tersedia" {{ request('status') == 'Tersedia' ? 'selected' : '' }}>Tersedia</option>
+                    <option value="Tidak Tersedia" {{ request('status') == 'Tidak Tersedia' ? 'selected' : '' }}>Tidak Tersedia</option>
                     <option value="Dipinjam" {{ request('status') == 'Dipinjam' ? 'selected' : '' }}>Dipinjam</option>
                     <option value="Hilang" {{ request('status') == 'Hilang' ? 'selected' : '' }}>Hilang</option>
                 </select>
@@ -102,14 +103,15 @@
                             <td>{{ $item->brand ?: '-' }}</td>
                             <td>{{ $item->category?->name ?? '-' }}</td>
                             @php
-                                $statusBadgeClass = match ($item->status) {
+                                $statusBadgeClass = match ($item->display_status) {
                                     'Tersedia' => 'bg-success',
                                     'Dipinjam' => 'bg-warning text-dark',
                                     'Hilang' => 'bg-danger',
+                                    'Tidak Tersedia' => 'bg-danger',
                                     default => 'bg-secondary',
                                 };
                             @endphp
-                            <td><span class="badge item-status-badge {{ $statusBadgeClass }}">{{ $item->status }}</span></td>
+                            <td><span class="badge item-status-badge {{ $statusBadgeClass }}">{{ $item->display_status }}</span></td>
                             <td>{{ $item->condition }}</td>
                             <td>{{ $item->location?->name ?? '-' }}</td>
                             <td class="text-nowrap">

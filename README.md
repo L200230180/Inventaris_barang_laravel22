@@ -118,11 +118,13 @@ Menjalankan migrasi:
 php artisan migrate
 ```
 
-Mengisi ulang data awal dan data demo:
+Mengisi data awal dan snapshot inventaris dari phpMyAdmin:
 
 ```powershell
 php artisan db:seed
 ```
+
+Seeder menambahkan data yang belum ada dan tidak menghapus atau menimpa data yang sudah tersimpan.
 
 Menghapus seluruh tabel, migrasi ulang, lalu menjalankan seeder:
 
