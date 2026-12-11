@@ -22,3 +22,7 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+# File desain dan dokumentasi laporan
+/design.md
+/laporan/
+/issue2.md
